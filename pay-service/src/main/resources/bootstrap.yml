@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: pay-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 47.93.36.227:8848
+        group: DEFAULT_GROUP
+      config:
+        server-addr: 47.93.36.227:8848
+        group: DEFAULT_GROUP
+        file-extension: yaml
+        enabled: true
+        refresh-enabled: true
+        import-check:
+          enabled: false

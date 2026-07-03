@@ -1,0 +1,34 @@
+[
+  {
+    "resource": "seckill-execute",
+    "grade": 1,
+    "count": 5000,
+    "controlBehavior": 0,
+    "limitApp": "default",
+    "strategy": 0
+  },
+  {
+    "resource": "order-create",
+    "grade": 1,
+    "count": 2000,
+    "controlBehavior": 0,
+    "limitApp": "default",
+    "strategy": 0
+  },
+  {
+    "resource": "product-hot",
+    "grade": 1,
+    "count": 10000,
+    "controlBehavior": 0,
+    "limitApp": "default",
+    "strategy": 0
+  },
+  {
+    "resource": "pay-callback",
+    "grade": 1,
+    "count": 1000,
+    "controlBehavior": 0,
+    "limitApp": "default",
+    "strategy": 0
+  }
+]

@@ -1,0 +1,20 @@
+# Nacos bootstrap configuration template
+# Used by other services (gateway, user-service, etc.)
+# Copy to each module's src/main/resources/bootstrap.yml
+
+# spring:
+#   application:
+#     name: your-service-name
+#   cloud:
+#     nacos:
+#       discovery:
+#         server-addr: 47.93.36.227:8848
+#         namespace: public
+#       config:
+#         server-addr: 47.93.36.227:8848
+#         namespace: public
+#         file-extension: yaml
+#         shared-configs:
+#           - data-id: common-config.yaml
+#             group: DEFAULT_GROUP
+#             refresh: true
