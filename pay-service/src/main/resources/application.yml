@@ -34,18 +34,27 @@ spring:
     bootstrap-servers: 47.93.36.227:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
       retries: 3
       acks: 1
       batch-size: 16384
       buffer-memory: 33554432
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       group-id: pay-service-group
       enable-auto-commit: true
       properties:
         spring.json.trusted.packages: "*"
+
+# 支付宝沙箱配置
+alipay:
+  app-id: 9021000165642055
+  private-key: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjKTVb+XW4JPFKEoxP2QxAeNp9Cb162By5Adn5ReX/foHl7e0ONuL3mkvEfyYfqYe9l1NA7Y62Oh8ljlmG6m+9ag7ZYNH0jJWJjrdUzRNh7yhbXApLS8ZoXYChNWBXJozdpeDQqaZV2rJGdUuurBTh54dDpUZvTJT9usQSBiwBM1in90RmJmyQULP8BClIZF9GctEixXepN8jkQzWgUU4HR0mFvfzc/FRNZWtuct6ju0To8XT5Vnlz4IJrAOH9HAFzh3rR9kOjsRMDUaYZE9H8xTosXzu+wzfCWaWJLysJ+6DWq3awM3ZnT9XbJ3FtdGhrV7Nich48lgDf/khNMGn7AgMBAAECggEAVm8YI1cts5VudY0J46rZwLXFGQQ16oPeA2wlqtYKl6TO751xPVx6NCz7AmdRLOjETf2CTx0JwyNbKKwWZVCATVmH8ERINULcXPjLyhKxt+nX+T3y/hxwSQ1vfPcnyENV0H11cVTOFyE52/V7WFc04M+kaoN9oqxxKVDtWZcHbMKLeQQEkPrNwPBVlvSkc4SGfxFth5VkhfAgVV/8zGPUW/CPg/TtP1DXzeDNX4ITcj/TzU9bQkYzMl+gBL1tOM7rOuFQjc3FJbH3+7izQbmg/nbHFuH2nULvBFHqq9b4KXaH/swvRPLyvbmzEJmKt0T5DhQI5GZ+c2q5Xuy4KnC78QKBgQDdITuHQ5jplU4UH2uD4bHat0fytQ6LkFybVlx8qKZ4RUBMOu2FjZ/8hmzZngtU0Klt/awjb9qgJx3nwU9efYAhh37xxvqH8QEVrtb9ReKQn2NF9IpAmuoBYwal0YPQJ1K7ObiCK//A8FkFt733xqqQ+8+c0nuz8IxJ0r63bd6RbQKBgQC849ZgLL90pd92eJPm3RjSA/tsDhmzEuh+Ks+oBRj6TbzBS8jNo7NMzMMhbAIdD2CLxc3JZE9BsUHx66XZSEaPjNmCk0a/BSWLHRzFNeepGOW9bxy3TsgPIpKkLqOkYhoDb/BM1IeJCmP7bzlQtO75HGhBkALmZaF5g3Kv5G4wBwKBgBxJ5BOp0iYPs61fV6HHfbk9OTcTcojoLvCwW6SW7rT0JwWZhElRlOX5THOKhGiVSReJHDxsUsuqNWkwkbbE119ytgq4KdS6QClF9Lrx9coKmeiZIBajusvynycXZoV6glrxR2lft5g3JyxUFTldcPSbQjQNuUWLwGaxTzSoGZEBAoGBAKIoXnO2Nq6nb82++gnpqVMyg/dhq4JmKx2VFyxBJA5OCktPChYwAM9fwezBUpcsClA0AdRwvvHAgMJ08K42NA0sd9Z3JPb8LhzdY0OSYUxzyVb1OovLoEgOACHewDFw3rAwuvTaR3jIaMkD1QqKKdXGI2KVhUfR2+v7gsupqUalAoGBAM7p0zio2LZFxy/Zpu8APabhT4WRr+8TU/eX7ikuYAQxR5b4gGjxDz75EKhjRE39gLSjYoiahaut56iKrnVf67SAqkz+MnSL1NVDPDrzD39D471Ny0+boZgDPNGgqVGnqnLlYEHLGB71adI0LTuu8AAOL2qayIwEk1HjzmX14P7h
+  alipay-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAg5CxotawmjpLIMSJklM4JTCCXX4kPnp9dRkRU8oIMIlRlRBifxijetREtru+Ul6807Xmnja0gknT0E3TAKScHezUz6ipk6iEAjr5sdFOQ3YkbTfn6pw44dnQhhn+u5CWcoXs4aSXO4KafFdNJF3z5UppnkF3szpIsqYdfsLwHZbUWZfcO8p77SotgMsDLYPb9Gv1V9AyjpC25W0TUnmC8psIpJbo9fNa+uRxPhDSG9xTHxqILM/wblfCp+cd4E7Ip4qDUXT9hmYyj96Cfv+ZbdnBK27kTyPreYO6+XxFJ1jHGLzLH3raeSfZzVHfxuE0HktwbwqWROGTF9wBef19BQIDAQAB
+  gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  notify-url: http://47.93.36.227:8085/api/pay/alipay/notify
+  return-url: http://47.93.36.227:8085/api/pay/alipay/return
 
 mybatis-plus:
   configuration:

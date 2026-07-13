@@ -11,6 +11,8 @@ public class KafkaTopic {
     public static final String PAY_TOPIC = "pay_topic";
     /** 库存变更 */
     public static final String STOCK_TOPIC = "stock_topic";
+    /** 订单状态变更 */
+    public static final String ORDER_STATUS_TOPIC = "order_status_topic";
 
     private KafkaTopic() {}
 }

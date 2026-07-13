@@ -43,4 +43,20 @@ public class StockController {
         stockService.initStock(productId, productName, totalStock);
         return Result.success("库存初始化完成");
     }
+
+    /**
+     * 扣减库存 - Feign远程调用接口（参与Seata全局事务）
+     */
+    @PostMapping("/deduct")
+    public Result<String> deductStock(@RequestParam Long productId,
+                                      @RequestParam int quantity,
+                                      @RequestParam String type,
+                                      @RequestParam String orderSn) {
+        boolean success = stockService.deductStock(productId, quantity, type, orderSn);
+        if (success) {
+            return Result.success("库存扣减成功");
+        } else {
+            return Result.error("库存扣减失败");
+        }
+    }
 }

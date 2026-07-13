@@ -70,11 +70,44 @@ onMounted(async () => {
 async function doPay() {
   paying.value = true
   try {
-    // 创建支付记录
+    if (payChannel.value === 'ALIPAY') {
+      // 真实支付宝支付：调用后端生成支付页面
+      const formHtml = await request.post('/pay/page-pay', null, {
+        params: {
+          orderSn: order.value.orderSn,
+          userId: userStore.user?.id,
+          amount: order.value.totalAmount
+        }
+      })
+      // 在新窗口中打开支付页面
+      const payWindow = window.open('', '_blank')
+      payWindow.document.write(formHtml)
+      payWindow.document.close()
+      ElMessage.success('支付页面已打开，请在支付宝页面完成支付')
+
+      // 轮询支付结果
+      let attempts = 0
+      const pollInterval = setInterval(async () => {
+        attempts++
+        try {
+          const status = await request.get('/pay/status/' + order.value.orderSn)
+          if (status.payRecord && status.payRecord.status === 1) {
+            clearInterval(pollInterval)
+            payResult.value = { show: true, success: true, msg: '支付成功!' }
+            order.value.status = 1
+            ElMessage.success('支付成功!')
+          } else if (attempts > 60) {
+            clearInterval(pollInterval)
+            payResult.value = { show: true, success: false, msg: '支付超时，请查询订单状态' }
+          }
+        } catch (e) { /* 继续轮询 */ }
+      }, 2000)
+      return
+    }
+    // 微信/银联：模拟支付
     const payRecord = await request.post('/pay/create', null, {
       params: { orderSn: order.value.orderSn, userId: userStore.user?.id, amount: order.value.totalAmount }
     })
-    // 模拟支付成功回调
     await request.post('/pay/callback/test', {
       paySn: payRecord.paySn,
       orderSn: order.value.orderSn,
@@ -88,7 +121,7 @@ async function doPay() {
     order.value.status = 1
     ElMessage.success('支付成功!')
   } catch (e) {
-    payResult.value = { show: true, success: false, msg: '支付失败，请重试' }
+    payResult.value = { show: true, success: false, msg: e.response?.data?.message || '支付失败，请重试' }
   } finally { paying.value = false }
 }
 </script>

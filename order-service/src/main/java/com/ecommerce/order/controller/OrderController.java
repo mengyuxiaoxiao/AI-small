@@ -61,4 +61,18 @@ public class OrderController {
         orderService.cancelOrder(orderSn);
         return Result.success("订单已取消");
     }
+
+    /**
+     * 更新订单状态 - Feign远程调用接口（参与Seata全局事务）
+     */
+    @PostMapping("/updateStatus/{orderSn}/{status}")
+    public Result<String> updateOrderStatus(@PathVariable String orderSn,
+                                            @PathVariable Integer status) {
+        boolean success = orderService.updateStatus(orderSn, status);
+        if (success) {
+            return Result.success("订单状态已更新");
+        } else {
+            return Result.error("订单状态更新失败");
+        }
+    }
 }

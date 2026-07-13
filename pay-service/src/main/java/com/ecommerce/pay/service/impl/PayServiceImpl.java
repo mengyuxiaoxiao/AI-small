@@ -2,29 +2,21 @@ package com.ecommerce.pay.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.ecommerce.common.constant.KafkaTopic;
-import com.ecommerce.common.exception.BusinessException;
 import com.ecommerce.pay.entity.PayRecord;
 import com.ecommerce.pay.mapper.PayRecordMapper;
 import com.ecommerce.pay.service.PayService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Random;
 import java.util.UUID;
 
 @Slf4j
 @Service
 public class PayServiceImpl extends ServiceImpl<PayRecordMapper, PayRecord> implements PayService {
-
-    @Resource
-    private KafkaTemplate<String, Object> kafkaTemplate;
 
     @Override
     @Transactional
@@ -68,8 +60,6 @@ public class PayServiceImpl extends ServiceImpl<PayRecordMapper, PayRecord> impl
         record.setPayTime(LocalDateTime.now());
         updateById(record);
 
-        // 发送支付回调消息到Kafka
-        kafkaTemplate.send(KafkaTopic.PAY_TOPIC, record.getOrderSn(), record);
         log.info("支付回调处理完成: paySn={}, orderSn={}, status={}", paySn, record.getOrderSn(), status);
     }
 

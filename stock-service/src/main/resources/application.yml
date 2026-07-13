@@ -41,7 +41,7 @@ spring:
       buffer-memory: 33554432
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       group-id: stock-service-group
       enable-auto-commit: true
       properties:

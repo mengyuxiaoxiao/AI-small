@@ -12,7 +12,7 @@ import com.ecommerce.stock.service.StockService;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
-import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,7 +31,7 @@ public class StockServiceImpl extends ServiceImpl<StockMapper, Stock> implements
     private StockLogMapper stockLogMapper;
 
     @Resource
-    private RedisTemplate<String, Object> redisTemplate;
+    private StringRedisTemplate stringRedisTemplate;
 
     @Resource
     private RedissonClient redissonClient;
@@ -77,7 +77,7 @@ public class StockServiceImpl extends ServiceImpl<StockMapper, Stock> implements
 
                     // 更新Redis库存缓存
                     String cacheKey = RedisKey.PRODUCT_STOCK + productId;
-                    redisTemplate.opsForValue().decrement(cacheKey, quantity);
+                    stringRedisTemplate.opsForValue().decrement(cacheKey, quantity);
 
                     log.info("库存扣减成功: productId={}, quantity={}, remain={}", productId, quantity,
                             stock.getAvailableStock() - quantity);
@@ -113,7 +113,7 @@ public class StockServiceImpl extends ServiceImpl<StockMapper, Stock> implements
             stockLogMapper.insert(logEntry);
 
             String cacheKey = RedisKey.PRODUCT_STOCK + productId;
-            redisTemplate.opsForValue().increment(cacheKey, quantity);
+            stringRedisTemplate.opsForValue().increment(cacheKey, quantity);
             log.info("库存回滚成功: productId={}, quantity={}", productId, quantity);
         }
         return updated > 0;
@@ -123,14 +123,14 @@ public class StockServiceImpl extends ServiceImpl<StockMapper, Stock> implements
     public int getAvailableStock(Long productId) {
         // 先查Redis缓存
         String cacheKey = RedisKey.PRODUCT_STOCK + productId;
-        Object cached = redisTemplate.opsForValue().get(cacheKey);
+        String cached = stringRedisTemplate.opsForValue().get(cacheKey);
         if (cached != null) {
-            return ((Number) cached).intValue();
+            return Integer.parseInt(cached);
         }
         // 查数据库并缓存
         Stock stock = getByProductId(productId);
         if (stock != null) {
-            redisTemplate.opsForValue().set(cacheKey, stock.getAvailableStock(), 5, TimeUnit.MINUTES);
+            stringRedisTemplate.opsForValue().set(cacheKey, String.valueOf(stock.getAvailableStock()), 5, TimeUnit.MINUTES);
             return stock.getAvailableStock();
         }
         return 0;
@@ -155,7 +155,7 @@ public class StockServiceImpl extends ServiceImpl<StockMapper, Stock> implements
             save(stock);
         }
         // 更新Redis
-        redisTemplate.opsForValue().set(RedisKey.PRODUCT_STOCK + productId, totalStock);
+        stringRedisTemplate.opsForValue().set(RedisKey.PRODUCT_STOCK + productId, String.valueOf(totalStock));
         log.info("库存初始化完成: productId={}, stock={}", productId, totalStock);
     }
 }

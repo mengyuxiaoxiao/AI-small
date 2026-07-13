@@ -1,5 +1,6 @@
 package com.ecommerce.order.service.impl;
 
+import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -38,14 +39,14 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
         order.setStatus(0); // 待支付
         save(order);
 
-        // 发送订单创建事件
-        kafkaTemplate.send(KafkaTopic.ORDER_TOPIC, order.getOrderSn(), order);
+        // 发送订单创建事件（JSON字符串避免跨服务类型问题）
+        kafkaTemplate.send(KafkaTopic.ORDER_TOPIC, order.getOrderSn(), JSONUtil.toJsonStr(order));
         log.info("订单创建并发送消息: orderSn={}", order.getOrderSn());
 
         // 发送库存扣减事件
-        kafkaTemplate.send(KafkaTopic.STOCK_TOPIC, String.valueOf(order.getProductId()),
-                "{\"productId\":" + order.getProductId() + ",\"change\":-" + order.getQuantity()
-                        + ",\"type\":\"order\",\"orderSn\":\"" + order.getOrderSn() + "\"}");
+        String stockMsg = "{\"productId\":" + order.getProductId() + ",\"change\":-" + order.getQuantity()
+                + ",\"type\":\"order\",\"orderSn\":\"" + order.getOrderSn() + "\"}";
+        kafkaTemplate.send(KafkaTopic.STOCK_TOPIC, String.valueOf(order.getProductId()), stockMsg);
 
         return order;
     }
