@@ -7,24 +7,22 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class RouteConfig {
-////
+
     @Bean
     public RouteLocator customRoutes(RouteLocatorBuilder builder) {
         return builder.routes()
                 .route("user-service", r -> r.path("/api/user/**")
-                        .uri("http://localhost:8081"))
+                        .uri("http://user-service:8081"))
                 .route("product-service", r -> r.path("/api/product/**")
-                        .uri("http://localhost:8082"))
+                        .uri("http://product-service:8082"))
                 .route("seckill-service", r -> r.path("/api/seckill/**")
-                        .uri("http://localhost:8083"))
+                        .uri("http://seckill-service:8083"))
                 .route("order-service", r -> r.path("/api/order/**")
-                        .uri("http://localhost:8084"))
-                .route("pay-service", r -> r.path("/api/pay/**")
-                        .uri("http://localhost:8085"))
+                        .uri("http://order-service:8084"))
                 .route("stock-service", r -> r.path("/api/stock/**")
-                        .uri("http://localhost:8086"))
+                        .uri("http://stock-service:8086"))
                 .route("cart-service", r -> r.path("/api/cart/**")
-                        .uri("http://localhost:8082"))
+                        .uri("http://product-service:8082"))
                 .build();
     }
 }

@@ -8,7 +8,7 @@ spring:
         import-check:
           enabled: false
       discovery:
-        register-enabled: true
+        register-enabled: false
   datasource:
     url: jdbc:mysql://47.93.36.227:3306/ecommerce_order?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root

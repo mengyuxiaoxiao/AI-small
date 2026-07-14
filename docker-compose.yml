@@ -1,0 +1,75 @@
+services:
+    gateway:
+      build:
+        context: .
+        dockerfile: gateway/Dockerfile
+      container_name: gateway
+      ports:
+        - 8080:8080
+      restart: always
+      mem_limit: 384m
+      cpus: 0.8
+      environment:
+       SPRING_PROFILES_ACTIVE: prod
+      volumes:
+        - ./logs/gateway:/app/logs
+    user-service:
+      build:
+        context: .
+        dockerfile: user-service/Dockerfile
+      container_name: user-service
+      restart: always
+      mem_limit: 384m
+      cpus: 0.5
+      environment:
+       SPRING_PROFILES_ACTIVE: prod
+      volumes:
+        - ./logs/user:/app/logs
+    product-service:
+      build:
+        context: .
+        dockerfile: product-service/Dockerfile
+      container_name: product-service
+      restart: always
+      mem_limit: 384m
+      cpus: 0.5
+      environment:
+        SPRING_PROFILES_ACTIVE: prod
+      volumes:
+        - ./logs/product:/app/logs
+    order-service:
+      build:
+        context: .
+        dockerfile: order-service/Dockerfile
+      container_name: order-service
+      restart: always
+      mem_limit: 384m
+      cpus: 0.5
+      environment:
+        SPRING_PROFILES_ACTIVE: prod
+      volumes:
+        - ./logs/order:/app/logs
+    stock-service:
+      build:
+        context: .
+        dockerfile: stock-service/Dockerfile
+      container_name: stock-service
+      restart: always
+      mem_limit: 384m
+      cpus: 0.5
+      environment:
+        SPRING_PROFILES_ACTIVE: prod
+      volumes:
+        - ./logs/stock:/app/logs
+    seckill-service:
+      build:
+        context: .
+        dockerfile: seckill-service/Dockerfile
+      container_name: seckill-service
+      restart: always
+      mem_limit: 384m
+      cpus: 0.8
+      environment:
+        SPRING_PROFILES_ACTIVE: prod
+      volumes:
+        - ./logs/seckill:/app/logs
